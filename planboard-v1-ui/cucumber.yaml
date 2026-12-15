@@ -1,7 +1,7 @@
 default:
-  loader:
-    - ts-node/esm
-  import:
+  requireModule:
+    - ts-node/register
+  require:
     - "tests/gherkin/**/*.steps.ts"
   format:
     - progress

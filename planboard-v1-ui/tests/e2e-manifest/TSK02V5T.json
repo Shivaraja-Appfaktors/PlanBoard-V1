@@ -1,0 +1,6 @@
+{
+  "route": "/sign-in",
+  "capability": "Workspace Access and Shell",
+  "flow": "read",
+  "markers": ["sign", "email", "password", "Sign in"]
+}
