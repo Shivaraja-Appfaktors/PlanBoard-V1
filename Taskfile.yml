@@ -84,6 +84,7 @@ tasks:
     dir: planboard-v1-backend
     env:
       TS_NODE_PROJECT: tsconfig.cucumber.json
+      TS_NODE_COMPILER_OPTIONS: '{"module":"commonjs"}'
     cmds:
       - |
         mkdir -p ../{{.RESULTS_DIR}}/planboard-v1-backend
