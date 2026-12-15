@@ -1,0 +1,2 @@
+-- V1__init.sql
+-- Initial schema placeholder. Replace with the first migration when the backend task runs.

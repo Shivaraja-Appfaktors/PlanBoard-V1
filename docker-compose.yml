@@ -1,0 +1,103 @@
+name: planboard-v1
+services:
+  planboard-v1-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - planboard-v1-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - planboard-v1-net
+
+  planboard-v1-db:
+    # Flyway migration job. Image scope: Shivaraja-Appfaktors/planboard-v1/planboard-v1-db
+    build:
+      context: ./planboard-v1-db
+      dockerfile: Dockerfile
+    command: migrate
+    environment:
+      - IMAGE_TAG=${IMAGE_TAG:-latest}
+      - FLYWAY_URL=jdbc:postgresql://planboard-v1-postgres:5432/${POSTGRES_DB}
+      - FLYWAY_USER=${POSTGRES_USER}
+      - FLYWAY_PASSWORD=${POSTGRES_PASSWORD}
+    depends_on:
+      planboard-v1-postgres:
+        condition: service_healthy
+    restart: on-failure
+    networks:
+      - planboard-v1-net
+
+  planboard-v1-backend:
+    # Image scope: Shivaraja-Appfaktors/planboard-v1/planboard-v1-backend
+    build:
+      context: ./planboard-v1-backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - IMAGE_TAG=${IMAGE_TAG:-latest}
+      - NODE_ENV=development
+      - PORT=7153
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@planboard-v1-postgres:5432/${POSTGRES_DB}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-http://localhost:6428}
+      - JWT_ISSUER=${JWT_ISSUER:-planboard-v1}
+      - JWT_AUDIENCE=${JWT_AUDIENCE:-planboard-v1}
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-do-not-use-in-prod}
+      - JWT_ACCESS_TTL_SECONDS=${JWT_ACCESS_TTL_SECONDS:-3600}
+    ports:
+      - "${BACKEND_PORT:-7153}:7153"
+    depends_on:
+      planboard-v1-postgres:
+        condition: service_healthy
+      planboard-v1-db:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7153/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - planboard-v1-net
+
+  planboard-v1-ui:
+    # Image scope: Shivaraja-Appfaktors/planboard-v1/planboard-v1-ui
+    build:
+      context: ./planboard-v1-ui
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - IMAGE_TAG=${IMAGE_TAG:-latest}
+      - NODE_ENV=development
+      - PORT=6428
+      - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL:-http://localhost:7153}
+      - API_PROXY_TARGET=http://planboard-v1-backend:7153
+    ports:
+      - "${UI_PORT:-6428}:6428"
+    depends_on:
+      planboard-v1-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:6428/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - planboard-v1-net
+
+networks:
+  planboard-v1-net:
+    driver: bridge
+
+volumes:
+  planboard-v1-pgdata:
