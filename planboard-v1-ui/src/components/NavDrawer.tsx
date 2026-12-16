@@ -7,6 +7,8 @@ const NAV_ITEMS = [
   { label: 'Task', href: '/tasks' },
   { label: 'Milestone', href: '/milestones' },
   { label: 'Progress', href: '/progress' },
+  { label: 'Plan Sharing', href: '/plan-sharing' },
+  { label: 'Discussion Thread', href: '/discussion-thread' },
 ];
 
 export function NavDrawer() {
