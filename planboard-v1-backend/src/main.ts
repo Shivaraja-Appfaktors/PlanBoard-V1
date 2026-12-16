@@ -1,5 +1,6 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import { getCorsAllowedOrigins } from './config/cors.config';
 
@@ -9,6 +10,8 @@ async function bootstrap() {
   });
 
   const allowedOrigins = getCorsAllowedOrigins();
+
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: false }));
 
   app.enableCors({
     origin: (origin: string | undefined, callback: (err: Error | null, allow?: string | boolean) => void) => {
