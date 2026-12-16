@@ -45,6 +45,7 @@
     "roots": ["<rootDir>/src"],
     "testMatch": ["**/*.spec.ts"],
     "collectCoverageFrom": [
+      "src/business-plan-organization/domain/**/*.ts",
       "src/task-and-milestone-tracking/domain/**/*.ts",
       "src/team-collaboration-and-progress-monitoring/domain/comment-access.service.ts",
       "src/workspace-access-and-shell/domain/**/*.ts",
