@@ -3,8 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { envValidationSchema } from './config/env.validation';
 import { DatabaseModule } from './database/database.module';
+import { AuthCoreModule } from './auth/auth-core.module';
 import { AuthGuard } from './auth/auth.guard';
-import { SessionRevocationService } from './auth/session-revocation.service';
 import { HealthController } from './health/health.controller';
 import { RequestLoggerMiddleware } from './common/logging/logger';
 import { BusinessPlanOrganizationApiSvcModule } from './modules/business-plan-organization-api-svc/business-plan-organization-api-svc.module';
@@ -19,6 +19,7 @@ import { WorkspaceAccessAndShellApiSvcModule } from './modules/workspace-access-
       validationSchema: envValidationSchema,
       validationOptions: { abortEarly: false },
     }),
+    AuthCoreModule,
     DatabaseModule,
     BusinessPlanOrganizationApiSvcModule,
     TaskAndMilestoneTrackingApiSvcModule,
@@ -27,7 +28,6 @@ import { WorkspaceAccessAndShellApiSvcModule } from './modules/workspace-access-
   ],
   controllers: [HealthController],
   providers: [
-    SessionRevocationService,
     {
       provide: APP_GUARD,
       useClass: AuthGuard,
