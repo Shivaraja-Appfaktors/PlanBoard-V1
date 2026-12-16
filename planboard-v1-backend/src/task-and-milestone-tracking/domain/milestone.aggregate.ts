@@ -1,3 +1,5 @@
+import { v4 as uuidv4 } from 'uuid';
+
 export enum MilestoneStatus {
   OPEN = 'OPEN',
   COMPLETED = 'COMPLETED',
@@ -38,6 +40,16 @@ export class Milestone {
     this._completedAt = props.completedAt ?? null;
   }
 
+  static define(
+    workspaceId: string,
+    planId: string,
+    name: string,
+    description: string,
+    targetDate: Date,
+  ): Milestone {
+    return new Milestone({ milestoneId: uuidv4(), workspaceId, planId, name, description, targetDate });
+  }
+
   get milestoneId(): string { return this._milestoneId; }
   get workspaceId(): string { return this._workspaceId; }
   get planId(): string { return this._planId; }
@@ -64,9 +76,38 @@ export class Milestone {
     this._completedAt = completedAt;
   }
 
+  toDTO(progress = 0): MilestoneDTO {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const d = this._targetDate;
+    const targetDateStr = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+    return {
+      milestoneId: this._milestoneId,
+      workspaceId: this._workspaceId,
+      planId: this._planId,
+      name: this._name,
+      description: this._description,
+      targetDate: targetDateStr,
+      status: this._status === MilestoneStatus.OPEN ? 'Open' : 'Completed',
+      completedAt: this._completedAt ? this._completedAt.toISOString() : null,
+      progress,
+    };
+  }
+
   // planId is immutable — no setter exposed.
   // Calling this method always throws to surface the invariant violation clearly.
   reassignPlan(_newPlanId: string): never {
     throw new Error('planId is immutable on Milestone and cannot be changed after creation');
   }
+}
+
+export interface MilestoneDTO {
+  milestoneId: string;
+  workspaceId: string;
+  planId: string;
+  name: string;
+  description: string;
+  targetDate: string;
+  status: string;
+  completedAt: string | null;
+  progress: number;
 }
