@@ -1,0 +1,1 @@
+{"route": "/plan-list", "capability": "Business Plan Organization", "flow": "read", "markers": ["plan-list-page", "plan-grid", "status-filter-active", "status-filter-completed", "status-filter-archived", "owner-filter", "sort-select"]}

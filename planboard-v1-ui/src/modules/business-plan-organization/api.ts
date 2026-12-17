@@ -9,6 +9,21 @@ export interface Plan {
   workspaceId: string;
 }
 
+export interface ListPlansParams {
+  status?: 'Active' | 'Completed' | 'Archived';
+  ownerId?: string;
+  sortBy?: 'name' | 'status' | 'owner';
+  pageNumber?: number;
+  pageSize?: number;
+}
+
+export interface PlanListResponse {
+  data: Plan[];
+  total: number;
+  pageNumber: number;
+  pageSize: number;
+}
+
 export interface CreatePlanPayload {
   name: string;
   goals: string;
@@ -35,6 +50,23 @@ function extractStatus(err: unknown): number | null {
     if (match) return parseInt(match[1], 10);
   }
   return null;
+}
+
+export async function listPlans(params: ListPlansParams, token: string): Promise<PlanListResponse> {
+  try {
+    const query = new URLSearchParams();
+    if (params.status) query.set('status', params.status);
+    if (params.ownerId) query.set('ownerId', params.ownerId);
+    if (params.sortBy) query.set('sortBy', params.sortBy);
+    if (params.pageNumber !== undefined) query.set('pageNumber', String(params.pageNumber));
+    if (params.pageSize !== undefined) query.set('pageSize', String(params.pageSize));
+    const qs = query.toString();
+    return await apiRequest<PlanListResponse>(`/plans${qs ? `?${qs}` : ''}`, token);
+  } catch (err) {
+    const status = extractStatus(err);
+    if (status) throw new PlanApiError(status, `List plans failed: ${status}`);
+    throw err;
+  }
 }
 
 export async function createPlan(payload: CreatePlanPayload, token: string): Promise<Plan> {
