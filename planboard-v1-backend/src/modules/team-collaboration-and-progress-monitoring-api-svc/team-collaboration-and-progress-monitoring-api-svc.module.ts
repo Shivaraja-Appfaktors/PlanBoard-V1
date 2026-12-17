@@ -5,10 +5,12 @@ import { CommentRepository } from '../../team-collaboration-and-progress-monitor
 import { CommentAccessService } from '../../team-collaboration-and-progress-monitoring/domain/comment-access.service';
 import { TeamCollaborationApplicationService } from '../../team-collaboration-and-progress-monitoring/application/team-collaboration.application-service';
 import { CollaborationController } from '../../team-collaboration-and-progress-monitoring/interface/collaboration.controller';
+import { ProgressQueriesHandler } from '../../team-collaboration-and-progress-monitoring/application/progress-queries.handler';
+import { ProgressController } from '../../team-collaboration-and-progress-monitoring/interface/progress.controller';
 
 @Module({
   imports: [DatabaseModule],
-  controllers: [CollaborationController],
+  controllers: [CollaborationController, ProgressController],
   providers: [
     PlanShareRepository,
     CommentRepository,
@@ -19,6 +21,7 @@ import { CollaborationController } from '../../team-collaboration-and-progress-m
       inject: [PlanShareRepository],
     },
     TeamCollaborationApplicationService,
+    ProgressQueriesHandler,
   ],
 })
 export class TeamCollaborationAndProgressMonitoringApiSvcModule {}
