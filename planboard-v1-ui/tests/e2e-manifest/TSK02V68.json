@@ -1,0 +1,1 @@
+{"route": "/progress-dashboard", "capability": "team-collaboration-and-progress-monitoring", "flow": "read", "markers": ["progress-dashboard-page", "progress-summary", "stat-total-plans", "stat-task-completion", "stat-milestone-completion", "overdue-items-list", "overdue-item-", "overdue-pagination", "plan-not-found"]}

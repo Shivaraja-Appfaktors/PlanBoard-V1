@@ -12,7 +12,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Plan', href: '/plans', roles: ['WORKSPACE_ADMIN', 'TEAM_MEMBER'] },
   { label: 'Task', href: '/tasks', roles: ['WORKSPACE_ADMIN', 'TEAM_MEMBER'] },
   { label: 'Milestone', href: '/milestones', roles: ['WORKSPACE_ADMIN', 'TEAM_MEMBER'] },
-  { label: 'Progress', href: '/progress', roles: ['WORKSPACE_ADMIN', 'TEAM_MEMBER'] },
+  { label: 'Progress', href: '/progress-dashboard', roles: ['WORKSPACE_ADMIN', 'TEAM_MEMBER'] },
   { label: 'Plan Sharing', href: '/plan-sharing', roles: ['WORKSPACE_ADMIN'] },
   { label: 'Discussion Thread', href: '/discussion-thread', roles: ['WORKSPACE_ADMIN', 'TEAM_MEMBER'] },
 ];
