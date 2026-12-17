@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/src/auth/auth-context';
+import { AuthApiError } from '@/src/modules/workspace-access-and-shell/auth-api';
 
 export default function SignInPage() {
   const router = useRouter();
@@ -22,9 +23,17 @@ export default function SignInPage() {
     setLoading(true);
     try {
       await signIn(email, password);
-      router.push('/');
-    } catch {
-      setError('Invalid credentials');
+      router.push('/workspace-home');
+    } catch (err) {
+      if (err instanceof AuthApiError) {
+        if (err.status === 403) {
+          setError('Account deactivated');
+        } else {
+          setError('Invalid credentials');
+        }
+      } else {
+        setError('Invalid credentials');
+      }
     } finally {
       setLoading(false);
     }
@@ -140,6 +149,7 @@ export default function SignInPage() {
           {error && (
             <p
               role="alert"
+              data-testid="sign-in-error"
               style={{
                 color: '#dc2626',
                 fontSize: '13px',

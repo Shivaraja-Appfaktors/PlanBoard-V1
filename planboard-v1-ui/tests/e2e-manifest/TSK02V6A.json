@@ -1,0 +1,1 @@
+{"route": "/sign-in", "capability": "workspace-access-and-shell", "flow": "create", "markers": ["sign-in-error", "sign-out-button", "workspace-home"]}
