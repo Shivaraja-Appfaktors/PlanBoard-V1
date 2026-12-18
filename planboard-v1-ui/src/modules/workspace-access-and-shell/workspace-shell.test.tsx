@@ -18,8 +18,8 @@ vi.mock('@/src/modules/workspace-access-and-shell/auth-api', () => ({
   },
 }));
 
-import SignInPage from '@/app/sign-in/page';
-import WorkspaceHomePage from '@/app/workspace-home/page';
+import SignInPage from '@/src/app/sign-in/page';
+import WorkspaceHomePage from '@/src/app/workspace-home/page';
 import { AuthProvider } from '@/src/auth/auth-context';
 import * as authApi from '@/src/modules/workspace-access-and-shell/auth-api';
 

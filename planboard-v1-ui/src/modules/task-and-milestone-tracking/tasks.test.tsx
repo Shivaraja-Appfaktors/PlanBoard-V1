@@ -38,9 +38,9 @@ vi.mock('@/src/components/NavDrawer', () => ({
   NavDrawer: () => <nav data-testid="nav-drawer" />,
 }));
 
-import TaskListPage from '@/app/task-list/page';
-import CreateTaskPage from '@/app/create-task/page';
-import TaskDetailPage from '@/app/task-detail/page';
+import TaskListPage from '@/src/app/task-list/page';
+import CreateTaskPage from '@/src/app/create-task/page';
+import TaskDetailPage from '@/src/app/task-detail/page';
 import * as tasksApi from '@/src/modules/task-and-milestone-tracking/tasks-api';
 
 const { TaskApiError } = tasksApi as typeof tasksApi & {

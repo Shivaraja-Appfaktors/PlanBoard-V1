@@ -42,9 +42,9 @@ vi.mock('@/src/components/NavDrawer', () => ({
 }));
 
 import { afterEach } from 'vitest';
-import MilestoneTimelinePage from '@/app/milestone-timeline/page';
-import DefineMilestonePage from '@/app/define-milestone/page';
-import MilestoneDetailPage from '@/app/milestone-detail/page';
+import MilestoneTimelinePage from '@/src/app/milestone-timeline/page';
+import DefineMilestonePage from '@/src/app/define-milestone/page';
+import MilestoneDetailPage from '@/src/app/milestone-detail/page';
 import * as milestonesApi from '@/src/modules/task-and-milestone-tracking/milestones-api';
 
 const { MilestoneApiError } = milestonesApi as typeof milestonesApi & {
