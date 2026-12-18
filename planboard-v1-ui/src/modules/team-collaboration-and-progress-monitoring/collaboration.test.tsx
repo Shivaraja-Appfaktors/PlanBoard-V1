@@ -37,8 +37,8 @@ vi.mock('@/src/modules/team-collaboration-and-progress-monitoring/collaboration-
   };
 });
 
-import PlanSharingPage from '@/app/plan-sharing/page';
-import DiscussionThreadPage from '@/app/discussion-thread/page';
+import PlanSharingPage from '@/src/app/plan-sharing/page';
+import DiscussionThreadPage from '@/src/app/discussion-thread/page';
 import {
   sharePlan,
   addComment,

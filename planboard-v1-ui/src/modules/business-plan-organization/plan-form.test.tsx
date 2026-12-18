@@ -35,8 +35,8 @@ vi.mock('@/src/components/NavDrawer', () => ({
   NavDrawer: () => <nav data-testid="nav-drawer" />,
 }));
 
-import CreatePlanPage from '@/app/create-plan/page';
-import EditPlanPage from '@/app/edit-plan/page';
+import CreatePlanPage from '@/src/app/create-plan/page';
+import EditPlanPage from '@/src/app/edit-plan/page';
 import * as planApi from '@/src/modules/business-plan-organization/api';
 
 const { PlanApiError } = planApi as typeof planApi & {

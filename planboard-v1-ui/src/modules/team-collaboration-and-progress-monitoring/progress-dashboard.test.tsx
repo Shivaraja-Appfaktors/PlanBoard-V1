@@ -35,7 +35,7 @@ vi.mock('@/src/modules/team-collaboration-and-progress-monitoring/progress-api',
   };
 });
 
-import ProgressDashboardPage from '@/app/progress-dashboard/page';
+import ProgressDashboardPage from '@/src/app/progress-dashboard/page';
 import * as progressApi from '@/src/modules/team-collaboration-and-progress-monitoring/progress-api';
 
 const { getProgressDashboard, listOverdueItems, ProgressApiError } = progressApi as typeof progressApi & {
